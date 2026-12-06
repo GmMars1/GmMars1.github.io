@@ -34,6 +34,7 @@ pre{display:block;overflow:auto;padding:.7rem;background:var(--bg);border-radius
 <p class="eyebrow">GmMars Ops · Public proof of work</p>
 <h1>Review queue</h1>
 <p class="lead">Approve a fictional job before marking it complete. Or put it on hold and reopen it later. The queue only enables valid actions and shows the actual state changes below.</p>
+<p><a href="#case-study">Read the case study ↓</a></p>
 <p class="lead"><strong>Try it:</strong> Notice that Complete starts disabled. Approve one job, complete it, and check that the second job stayed Pending.</p>
 <noscript><p>JavaScript is needed for the browser demo. You can still run the Python version below.</p></noscript>
 <div class="grid" id="jobs" aria-label="Fictional jobs"></div>
@@ -42,6 +43,14 @@ pre{display:block;overflow:auto;padding:.7rem;background:var(--bg);border-radius
 <h2 id="receipts-title">Decision history</h2>
 <p id="feedback" role="status">No decisions recorded.</p>
 <ol id="history"></ol>
+</section>
+<section class="panel" id="case-study" aria-labelledby="case-title">
+<p class="eyebrow">Case study · Built and tested</p>
+<h2 id="case-title">Can a job be closed before approval?</h2>
+<p><strong>Problem:</strong> In a review queue, completing a job before approval skips a decision that should be visible to the next reviewer.</p>
+<p><strong>What I built:</strong> A Python queue that permits only valid state changes and records the previous and new state for each accepted action. The browser demo uses the rules exported by Python.</p>
+<p><strong>How to verify:</strong> Complete starts disabled. Approve and complete one fictional job, then confirm the second job is still pending. The decision history should show both changes for the first job. The Python suite also checks that completing a pending job is rejected and leaves the queue unchanged.</p>
+<p><strong>What passed:</strong> Seven Python tests on the downloadable files and six checks in the live browser. This is a standalone proof of work, not the production command center.</p>
 </section>
 <section class="panel">
 <h2>Run the Python version</h2>
