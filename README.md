@@ -2,7 +2,7 @@
 
 **Official website:** [gmmars1.me](https://gmmars1.me/)
 
-This repository is the source for the public GitHub Pages portfolio. Tony Anglin is open to work and collaboration in software engineering, AI security, and automation. The restricted ChatGPT archive is managed separately and is not deployed from this repository.
+This repository is the source for the public GitHub Pages portfolio. Tony Anglin is a developer and CIS student at Lake Michigan College. Python is his primary language. He’s open to development projects and open-source collaboration. The restricted ChatGPT archive is managed separately and is not deployed from this repository.
 
 - [Portfolio](https://gmmars1.me/) — selected work and its evidence status
 - [Demo Lab](https://gmmars1.me/demos.html) — browser-only Agent Armor, MarsRAG, and missed-call recovery simulations
