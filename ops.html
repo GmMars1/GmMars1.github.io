@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-Gbo60deiofEE8sXsYu91v+B3slePU0svhIO1l7PWrXw='; script-src 'sha256-cevazCsMs7vwGtpgV4n26l8Dvu9hwac1ApSy4w7JTUc='">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Try GmMars Ops, a fictional workflow review queue with runnable Python source and tests.">
+<link rel="canonical" href="https://gmmars1.me/ops.html">
+<title>GmMars Ops | Review Queue</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1110;--panel:#111d1a;--line:#304940;--mint:#a2ffcd;--text:#f1f9f5;--muted:#b5cbc0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.55 system-ui,sans-serif}
+a{color:var(--mint);text-underline-offset:.25em}button,a{touch-action:manipulation}
+nav,main{width:min(920px,calc(100% - 32px));margin:auto}
+nav{padding:1.1rem 0;border-bottom:1px solid var(--line)}main{padding:2.5rem 0 4rem}
+.eyebrow,.pill{color:var(--mint);font:700 .82rem/1.5 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:clamp(2.4rem,7vw,4.5rem);line-height:1.03;margin:.2em 0 .35em}
+p{color:var(--muted)}.lead{max-width:65ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.4rem 0}
+.card,.panel{border:1px solid var(--line);border-radius:.8rem;background:var(--panel);padding:1.1rem}
+h2,h3{margin:.15em 0 .4em}.panel+.panel{margin-top:1rem}
+.actions{display:flex;flex-wrap:wrap;gap:.55rem}
+button{border:1px solid #78b59a;border-radius:.4rem;background:#18352a;color:var(--text);min-height:44px;padding:.5rem .75rem;font:inherit;font-weight:650;cursor:pointer}
+button:disabled{opacity:.48;cursor:not-allowed}button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+li+li{margin-top:.4em}#feedback{min-height:1.5em}.reset{margin:.6rem 0 1.2rem}
+pre{display:block;overflow:auto;padding:.7rem;background:var(--bg);border-radius:.4rem}
+@media(max-width:640px){.grid{grid-template-columns:1fr}main{padding-top:1.5rem}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><a href="./">← Portfolio</a></nav>
+<main>
+<p class="eyebrow">GmMars Ops · Public proof of work</p>
+<h1>Review queue</h1>
+<p class="lead">Approve a fictional job before marking it complete. Or put it on hold and reopen it later. The queue only enables valid actions and shows the actual state changes below.</p>
+<p class="lead"><strong>Try it:</strong> Notice that Complete starts disabled. Approve one job, complete it, and check that the second job stayed Pending.</p>
+<noscript><p>JavaScript is needed for the browser demo. You can still run the Python version below.</p></noscript>
+<div class="grid" id="jobs" aria-label="Fictional jobs"></div>
+<button class="reset" id="reset" type="button">Reset sample queue</button>
+<section class="panel" aria-labelledby="receipts-title">
+<h2 id="receipts-title">Decision history</h2>
+<p id="feedback" role="status">No decisions recorded.</p>
+<ol id="history"></ol>
+</section>
+<section class="panel">
+<h2>Run the Python version</h2>
+<p>Open the two files in PyCharm or run them from a terminal. The browser uses the same transition rules, generated from Python at build time.</p>
+<p><a href="./ops-proof/ops_demo.py" download>Python source</a> · <a href="./ops-proof/test_ops_demo.py" download>Unit tests</a></p>
+<pre><code>python ops_demo.py
+python -m unittest -v</code></pre>
+<p>Sample data only. Nothing is sent, queued on a server, or linked to an internal system. Refreshing resets the browser sample.</p>
+</section>
+</main>
+<script>
+'use strict';
+const graph = {"jobs":{"review":"Review sample release notes","access":"Check sample page accessibility"},"initial":"pending|pending","states":{"pending|pending":{"states":{"review":"pending","access":"pending"},"moves":{"review:approve":{"next":"approved|pending","receipt":{"job_id":"review","action":"approve","before":"pending","after":"approved"}},"review:hold":{"next":"held|pending","receipt":{"job_id":"review","action":"hold","before":"pending","after":"held"}},"access:approve":{"next":"pending|approved","receipt":{"job_id":"access","action":"approve","before":"pending","after":"approved"}},"access:hold":{"next":"pending|held","receipt":{"job_id":"access","action":"hold","before":"pending","after":"held"}}}},"pending|held":{"states":{"review":"pending","access":"held"},"moves":{"review:approve":{"next":"approved|held","receipt":{"job_id":"review","action":"approve","before":"pending","after":"approved"}},"review:hold":{"next":"held|held","receipt":{"job_id":"review","action":"hold","before":"pending","after":"held"}},"access:reopen":{"next":"pending|pending","receipt":{"job_id":"access","action":"reopen","before":"held","after":"pending"}}}},"pending|approved":{"states":{"review":"pending","access":"approved"},"moves":{"review:approve":{"next":"approved|approved","receipt":{"job_id":"review","action":"approve","before":"pending","after":"approved"}},"review:hold":{"next":"held|approved","receipt":{"job_id":"review","action":"hold","before":"pending","after":"held"}},"access:complete":{"next":"pending|completed","receipt":{"job_id":"access","action":"complete","before":"approved","after":"completed"}}}},"pending|completed":{"states":{"review":"pending","access":"completed"},"moves":{"review:approve":{"next":"approved|completed","receipt":{"job_id":"review","action":"approve","before":"pending","after":"approved"}},"review:hold":{"next":"held|completed","receipt":{"job_id":"review","action":"hold","before":"pending","after":"held"}}}},"held|pending":{"states":{"review":"held","access":"pending"},"moves":{"review:reopen":{"next":"pending|pending","receipt":{"job_id":"review","action":"reopen","before":"held","after":"pending"}},"access:approve":{"next":"held|approved","receipt":{"job_id":"access","action":"approve","before":"pending","after":"approved"}},"access:hold":{"next":"held|held","receipt":{"job_id":"access","action":"hold","before":"pending","after":"held"}}}},"held|held":{"states":{"review":"held","access":"held"},"moves":{"review:reopen":{"next":"pending|held","receipt":{"job_id":"review","action":"reopen","before":"held","after":"pending"}},"access:reopen":{"next":"held|pending","receipt":{"job_id":"access","action":"reopen","before":"held","after":"pending"}}}},"held|approved":{"states":{"review":"held","access":"approved"},"moves":{"review:reopen":{"next":"pending|approved","receipt":{"job_id":"review","action":"reopen","before":"held","after":"pending"}},"access:complete":{"next":"held|completed","receipt":{"job_id":"access","action":"complete","before":"approved","after":"completed"}}}},"held|completed":{"states":{"review":"held","access":"completed"},"moves":{"review:reopen":{"next":"pending|completed","receipt":{"job_id":"review","action":"reopen","before":"held","after":"pending"}}}},"approved|pending":{"states":{"review":"approved","access":"pending"},"moves":{"review:complete":{"next":"completed|pending","receipt":{"job_id":"review","action":"complete","before":"approved","after":"completed"}},"access:approve":{"next":"approved|approved","receipt":{"job_id":"access","action":"approve","before":"pending","after":"approved"}},"access:hold":{"next":"approved|held","receipt":{"job_id":"access","action":"hold","before":"pending","after":"held"}}}},"approved|held":{"states":{"review":"approved","access":"held"},"moves":{"review:complete":{"next":"completed|held","receipt":{"job_id":"review","action":"complete","before":"approved","after":"completed"}},"access:reopen":{"next":"approved|pending","receipt":{"job_id":"access","action":"reopen","before":"held","after":"pending"}}}},"approved|approved":{"states":{"review":"approved","access":"approved"},"moves":{"review:complete":{"next":"completed|approved","receipt":{"job_id":"review","action":"complete","before":"approved","after":"completed"}},"access:complete":{"next":"approved|completed","receipt":{"job_id":"access","action":"complete","before":"approved","after":"completed"}}}},"approved|completed":{"states":{"review":"approved","access":"completed"},"moves":{"review:complete":{"next":"completed|completed","receipt":{"job_id":"review","action":"complete","before":"approved","after":"completed"}}}},"completed|pending":{"states":{"review":"completed","access":"pending"},"moves":{"access:approve":{"next":"completed|approved","receipt":{"job_id":"access","action":"approve","before":"pending","after":"approved"}},"access:hold":{"next":"completed|held","receipt":{"job_id":"access","action":"hold","before":"pending","after":"held"}}}},"completed|held":{"states":{"review":"completed","access":"held"},"moves":{"access:reopen":{"next":"completed|pending","receipt":{"job_id":"access","action":"reopen","before":"held","after":"pending"}}}},"completed|approved":{"states":{"review":"completed","access":"approved"},"moves":{"access:complete":{"next":"completed|completed","receipt":{"job_id":"access","action":"complete","before":"approved","after":"completed"}}}},"completed|completed":{"states":{"review":"completed","access":"completed"},"moves":{}}}};
+let current = graph.initial;
+const jobs = document.querySelector('#jobs');
+const history = document.querySelector('#history');
+const feedback = document.querySelector('#feedback');
+const buttons = [];
+const make = (tag, text) => {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  return el;
+};
+const statuses = new Map();
+for (const [id, title] of Object.entries(graph.jobs)) {
+  const card = make('section');
+  card.className = 'card';
+  card.setAttribute('aria-label', title);
+  const status = make('p');
+  status.className = 'pill';
+  statuses.set(id, status);
+  const actions = make('div');
+  actions.className = 'actions';
+  for (const action of ['approve', 'hold', 'reopen', 'complete']) {
+    const label = action[0].toUpperCase() + action.slice(1);
+    const button = make('button', label);
+    button.type = 'button';
+    button.setAttribute('aria-label', label + ': ' + title);
+    const move = id + ':' + action;
+    buttons.push({button, move});
+    button.addEventListener('click', () => advance(move));
+    actions.append(button);
+  }
+  card.append(make('h3', title), status, actions);
+  jobs.append(card);
+}
+function render() {
+  const state = graph.states[current];
+  for (const [id, status] of statuses) status.textContent = state.states[id];
+  for (const {button, move} of buttons) button.disabled = !Object.hasOwn(state.moves, move);
+}
+function advance(move) {
+  const allowed = graph.states[current].moves;
+  if (!Object.hasOwn(allowed, move)) return;
+  const {next, receipt} = allowed[move];
+  current = next;
+  const line = graph.jobs[receipt.job_id] + ': ' + receipt.before + ' → ' + receipt.after;
+  history.append(make('li', line));
+  feedback.textContent = line;
+  render();
+}
+document.querySelector('#reset').addEventListener('click', () => {
+  current = graph.initial;
+  history.replaceChildren();
+  feedback.textContent = 'Sample queue reset.';
+  render();
+});
+render();
+</script>
+</body>
+</html>
