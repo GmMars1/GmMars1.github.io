@@ -67,6 +67,41 @@
     </div>
   </div>
 
+  <h2>Why defensive AI matters</h2>
+  <p>AI tools can read sensitive information, act through integrations, and give advice people rely on. These public cases show what can go wrong and which controls address each risk.</p>
+  <div class="cards">
+    <article class="card">
+      <h3>Microsoft 365 Copilot and data disclosure</h3>
+      <p>Microsoft disclosed a vulnerability in 2025 that could allow unauthorized disclosure of information. Microsoft mitigated it in the service.</p>
+      <p><strong>What to build.</strong> Limit the data an assistant can access, restrict where it can send data, and log outbound decisions for review.</p>
+      <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-32711">Microsoft security advisory (CVE-2025-32711) →</a>
+    </article>
+    <article class="card">
+      <h3>A Git integration with broader access than it needed</h3>
+      <p>A 2025 advisory documented that the MCP Git server could create repositories outside its intended workspace. The fix removed that capability.</p>
+      <p><strong>What to build.</strong> Give agents only the tools they need, enforce workspace boundaries outside the model, and record denied actions.</p>
+      <a href="https://github.com/advisories/GHSA-5cgr-j3jf-jw3v">GitHub security advisory (CVE-2025-68143) →</a>
+    </article>
+    <article class="card">
+      <h3>Air Canada’s chatbot gave incorrect fare guidance</h3>
+      <p>In a 2024 decision, British Columbia’s Civil Resolution Tribunal found that Air Canada had failed to take reasonable care to ensure its chatbot gave accurate information about bereavement fares.</p>
+      <p><strong>What to build.</strong> Link customer-facing answers to the current policy and route unclear cases to a person who can verify the answer.</p>
+      <a href="https://blog.canlii.org/2024/03/07/whats-hot-on-canlii-%F0%9F%94%A5-february-2024/">CanLII case summary (2024 BCCRT 149) →</a>
+    </article>
+    <article class="card">
+      <h3>The FBI warns about AI voice impersonation</h3>
+      <p>The FBI describes scams that use cloned voices to imitate relatives or trusted people and request urgent payments.</p>
+      <p><strong>What to do.</strong> Call back using a number you already trust and verify the request before sending money.</p>
+      <a href="https://www.ic3.gov/psa/2024/psa241203">FBI public alert and prevention advice →</a>
+    </article>
+  </div>
+
+  <h2>Public security references</h2>
+  <ul>
+    <li><a href="https://genai.owasp.org/llm2026/llm012026-prompt-injection/">OWASP Prompt Injection</a> explains how content an assistant reads can influence its behavior.</li>
+    <li><a href="https://genai.owasp.org/llm2026/llm032026-excessive-agency/">OWASP Excessive Agency</a> covers how to limit what an assistant can do with connected tools.</li>
+  </ul>
+
   <h2>Proof of work</h2>
   <p><a href="./demos.html">Try the demo lab</a>. Each example uses synthetic data and makes no live service calls.</p>
 
