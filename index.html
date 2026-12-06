@@ -1,104 +1,287 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-VAc9FSkzolfFFiZqcRt+69kLw2Wq7xWgHJDKL7Cz+fE='; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
-<link rel="canonical" href="https://gmmars1.me/">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grandmaster Mars — GmMars Solutions</title>
-<style>
-  :root { color-scheme: dark; }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: #0d1117;
-    color: #e6edf3;
-    line-height: 1.6;
-  }
-  main { max-width: 860px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
-  header { border-bottom: 1px solid #30363d; padding-bottom: 1.5rem; margin-bottom: 2rem; }
-  h1 { margin: 0 0 0.25rem; font-size: 2rem; letter-spacing: -0.02em; }
-  h1 span { color: #58a6ff; }
-  .tagline { color: #8b949e; margin: 0; font-size: 1.05rem; }
-  h2 { font-size: 1.25rem; margin: 2.5rem 0 0.75rem; }
-  .cards { display: grid; gap: 1rem; }
-  .card {
-    border: 1px solid #30363d;
-    border-radius: 8px;
-    padding: 1rem 1.25rem;
-    background: #161b22;
-  }
-  .card h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
-  .card p { margin: 0.25rem 0 0.75rem; color: #8b949e; }
-  .card a { color: #58a6ff; text-decoration: none; font-weight: 600; }
-  .card a:hover { text-decoration: underline; }
-  .note {
-    border-left: 3px solid #d29922;
-    padding: 0.5rem 1rem;
-    color: #8b949e;
-    font-size: 0.95rem;
-    margin: 0.75rem 0 0;
-  }
-  footer {
-    margin-top: 3rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid #30363d;
-    color: #8b949e;
-    font-size: 0.9rem;
-  }
-</style>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-UVahR1gbHI9AUiBOGvTNlJi6ypeE5ips9fcEjw0RiXY='; script-src 'sha256-xqGEDrtXWKNP0IUPAZKOIBIx2s1N+h4MwXNOAyEn4TA='">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://gmmars1.me/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tony Anglin's GmMars1 proof-of-work portfolio for defensive AI, secure agent systems, retrieval, automation, and interactive prototypes.">
+  <title>Grandmaster Mars | GmMars Solutions Proof of Work</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090b0d;
+      --panel: #11161a;
+      --panel-2: #161d22;
+      --text: #f5f7f3;
+      --muted: #aab5b9;
+      --line: #2a343a;
+      --acid: #c8ff62;
+      --cyan: #5fe2ff;
+      --orange: #ff9b54;
+      --red: #ff6b6b;
+      font: 16px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    a { color: var(--cyan); }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--acid); outline-offset: 4px; }
+    .wrap { width: min(1160px, calc(100% - 36px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; background: rgb(9 11 13 / 88%); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { color: var(--text); text-decoration: none; font-weight: 850; letter-spacing: -.02em; }
+    .brand span { color: var(--acid); }
+    .navlinks { display: flex; gap: 20px; align-items: center; }
+    .navlinks a { color: var(--muted); text-decoration: none; font-weight: 650; }
+    .navlinks a:hover { color: var(--text); }
+    .hero { min-height: 76vh; display: grid; grid-template-columns: 1.4fr .8fr; gap: clamp(32px, 7vw, 90px); align-items: center; padding: 76px 0; }
+    .eyebrow, .label { font: 750 .86rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--acid); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: clamp(3rem, 8vw, 6.8rem); line-height: .92; letter-spacing: -.075em; max-width: 10ch; margin: 18px 0 28px; }
+    h2 { font-size: clamp(2.1rem, 5vw, 4rem); line-height: 1; letter-spacing: -.055em; margin-bottom: 18px; }
+    h3 { font-size: 1.42rem; line-height: 1.2; letter-spacing: -.025em; margin-bottom: 10px; }
+    .lede { max-width: 58ch; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.22rem); }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 28px; }
+    .button { display: inline-flex; align-items: center; min-height: 45px; padding: 9px 17px; border: 1px solid var(--acid); border-radius: 6px; background: var(--acid); color: #111807; text-decoration: none; font-weight: 800; }
+    .button.secondary { background: transparent; color: var(--text); border-color: var(--line); }
+    .terminal { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px; box-shadow: 14px 14px 0 #0e1214; }
+    .terminal-top { display: flex; gap: 7px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+    .dot:nth-child(1) { background: var(--red); }
+    .dot:nth-child(2) { background: var(--orange); }
+    .dot:nth-child(3) { background: var(--acid); }
+    .terminal dl { display: grid; grid-template-columns: 1fr auto; gap: 14px; margin: 20px 0 0; }
+    .terminal dt { color: var(--muted); }
+    .terminal dd { margin: 0; color: var(--acid); font-family: ui-monospace, monospace; }
+    section { padding: 72px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; gap: 28px; align-items: end; margin-bottom: 30px; }
+    .section-head p { max-width: 54ch; color: var(--muted); margin-bottom: 6px; }
+    .filters { display: flex; gap: 9px; flex-wrap: wrap; margin: 26px 0 24px; }
+    .filter { appearance: none; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); padding: 8px 14px; font: inherit; font-weight: 750; cursor: pointer; }
+    .filter[aria-pressed="true"] { background: var(--acid); color: #101608; border-color: var(--acid); }
+    .projects { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .project { grid-column: span 6; background: linear-gradient(145deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: 12px; padding: 24px; min-height: 280px; display: flex; flex-direction: column; }
+    .project.featured { grid-column: span 8; }
+    .project.compact { grid-column: span 4; }
+    .project[hidden] { display: none; }
+    .project p { color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 22px; }
+    .tag { border: 1px solid var(--line); border-radius: 4px; padding: 4px 8px; font: 750 .78rem/1.3 ui-monospace, monospace; text-transform: uppercase; color: var(--muted); }
+    .tag.built { color: var(--acid); border-color: rgb(200 255 98 / 40%); }
+    .tag.tested { color: var(--cyan); border-color: rgb(95 226 255 / 40%); }
+    .tag.designed { color: var(--orange); border-color: rgb(255 155 84 / 40%); }
+    .project footer { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+    .project footer span { color: var(--muted); font-size: .9rem; }
+    .project footer a { font-weight: 750; text-decoration: none; }
+    .proof-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .proof-step { border-top: 3px solid var(--line); padding: 18px 4px 0; }
+    .proof-step:nth-child(1) { border-color: var(--acid); }
+    .proof-step:nth-child(2) { border-color: var(--cyan); }
+    .proof-step:nth-child(3) { border-color: var(--orange); }
+    .proof-step:nth-child(4) { border-color: var(--red); }
+    .proof-step p { color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 8vw, 100px); }
+    .about-grid p { color: var(--muted); }
+    .stack { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 9px; }
+    .stack li { border: 1px solid var(--line); border-radius: 6px; padding: 7px 11px; background: var(--panel); }
+    .contact { background: var(--acid); color: #111807; border-radius: 14px; padding: clamp(26px, 6vw, 60px); display: grid; grid-template-columns: 1fr auto; gap: 26px; align-items: center; }
+    .contact h2 { max-width: 12ch; margin: 0; }
+    .contact p { margin: 8px 0 0; max-width: 52ch; }
+    .contact .button { background: #111807; color: var(--text); border-color: #111807; }
+    .site-footer { padding: 28px 0; color: var(--muted); }
+    .site-footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 830px) {
+      .hero, .about-grid { grid-template-columns: 1fr; }
+      .hero { min-height: auto; }
+      .project, .project.featured, .project.compact { grid-column: span 12; }
+      .proof-grid { grid-template-columns: 1fr 1fr; }
+      .contact { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 570px) {
+      .navlinks a:not(:last-child) { display: none; }
+      .section-head { display: block; }
+      .proof-grid { grid-template-columns: 1fr; }
+      h1 { font-size: clamp(3rem, 18vw, 5rem); }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
 </head>
 <body>
-<main>
   <header>
-    <h1>Grandmaster <span>Mars</span></h1>
-    <p class="tagline">GmMars Solutions — building AI automation, retrieval systems, and cybersecurity education. Static pages, no accounts, no tracking scripts.</p>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#top">GmMars<span>1</span></a>
+      <div class="navlinks">
+        <a href="#work">Proof of work</a>
+        <a href="demos.html">Demo lab</a>
+        <a href="#method">Evidence standard</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
   </header>
 
-  <h2>Interactive</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>Social Engineering Attacks — Learn the 7 Attacks</h3>
-      <p>How phishing, vishing, smishing, pretexting, baiting, quid pro quo, and tailgating work — with examples, red flags, and defenses for each.</p>
-      <a href="./social-engineering-attacks-gui.html">Open the guide →</a>
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <p class="eyebrow">Tony Anglin · Michigan builder</p>
+        <h1>Responsible AI, backed by evidence.</h1>
+        <p class="lede">I build defensive AI and secure workflows to help keep people and their data safe. See what each project does, what was tested, and what still needs proof.</p>
+        <div class="actions">
+          <a class="button" href="#work">Review the evidence</a>
+          <a class="button secondary" href="demos.html">Open demo lab</a>
+          <a class="button secondary" href="resources.html">Technical guides</a>
+          <a class="button secondary" href="https://github.com/GmMars1">GitHub · GmMars1</a>
+        </div>
+      </div>
+      <aside class="terminal" aria-label="Portfolio operating standard">
+        <div class="terminal-top" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <dl>
+          <dt>Identity</dt><dd>GmMars1</dd>
+          <dt>Focus</dt><dd>DEFENSIVE_AI</dd>
+          <dt>Method</dt><dd>MARS</dd>
+          <dt>Evidence</dt><dd>TRACEABLE</dd>
+          <dt>Status</dt><dd>BUILDING</dd>
+        </dl>
+      </aside>
     </div>
-  </div>
 
-  <h2>Guides</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>Stripe Dispute Workflow Implementation</h3>
-      <p>A production-ready checklist for automating dispute handling in Stripe Dashboard Workflows and your internal webhook service.</p>
-      <a href="./stripe-dispute-workflow-implementation.md">Read the guide →</a>
-    </div>
-    <div class="card">
-      <h3>Supabase Realtime AI Assistant Prompt</h3>
-      <p>An include-file prompt for your AI assistant (GitHub Copilot, Cursor, or Zed) when working with Supabase Realtime.</p>
-      <a href="./supabase-realtime-ai-assistant-guide.md">Read the guide →</a>
-    </div>
-    <div class="card">
-      <h3>MarsRAG Loop Contract Implementation</h3>
-      <p>The LoopOutput contract (Hook, Grip, Payoff, Reinforce, Loop) for chaining CrewAI tasks with validation badges and UI rendering.</p>
-      <a href="./marsrag-loop-contract-implementation.md">Read the spec →</a>
-      <a href="./marsrag-loop-output.schema.json">JSON schema →</a>
-      <p class="note">Note: this is an older spec (August 2026) that predates the current Neon-based MarsRAG build. Kept here as reference.</p>
-    </div>
-  </div>
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="label">Selected work</p><h2>Systems with receipts.</h2></div>
+          <p>Filter by evidence state. “Measured” is reserved for projects with recorded quantitative results, so unfinished evidence stays visible instead of becoming a marketing claim.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter projects by evidence state">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">All projects</button>
+          <button class="filter" type="button" data-filter="built" aria-pressed="false">Built</button>
+          <button class="filter" type="button" data-filter="tested" aria-pressed="false">Tested</button>
+          <button class="filter" type="button" data-filter="designed" aria-pressed="false">Designed</button>
+        </div>
 
-  <h2>Tools</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>My OSINT Bookmarklets</h3>
-      <p>A bookmark collection for OSINT research, exported from My OSINT Tools (June 2026).</p>
-      <a href="./My OSINT Bookmarklets.html">Open the bookmarklets →</a>
-    </div>
-  </div>
+        <div class="projects">
+          <article class="project featured" data-evidence="built tested designed">
+            <div class="tags"><span class="tag built">Built</span><span class="tag tested">Tested</span><span class="tag designed">Designed</span></div>
+            <h3>Agent Armor · Local App + MCP</h3>
+            <p>A standalone defensive interface with a bundled MCP server. It validates untrusted data at ingestion, checks tool authorization before dispatch, and records the control decision for review.</p>
+            <p><strong>Verified defensive result.</strong> In a controlled evaluation, the policy blocked an unauthorized downstream tool call. The browser demo illustrates that decision with synthetic inputs.</p>
+            <footer><span>Python · Pydantic · MCP · pytest</span><a href="demos.html#agent-armor">Run demo</a></footer>
+          </article>
 
-  <footer>
-    <p>gmmars1.me — Grandmaster Mars / GmMars Solutions. Content here is reference material unless stated otherwise. <a href="./privacy.html">Privacy Policy</a></p>
-  </footer>
-</main>
+          <article class="project compact" data-evidence="built tested">
+            <div class="tags"><span class="tag built">Built</span><span class="tag tested">Tested</span></div>
+            <h3>Defensive AI Gateway</h3>
+            <p>An adversarial evaluation lab for deep edge cases, policy boundaries, and evasive inputs. Findings are organized for repeatable review.</p>
+            <footer><span>Python · pytest</span><a href="mailto:ethics@gmmarssolutions.uk?subject=Defensive%20AI%20Gateway">Review lab</a></footer>
+          </article>
+
+          <article class="project" data-evidence="built designed">
+            <div class="tags"><span class="tag built">Built</span><span class="tag designed">Designed</span></div>
+            <h3>MarsRAG</h3>
+            <p>A retrieval prototype that chunks documents, creates MiniLM embeddings, stores vectors in FAISS, and returns source passages with answers.</p>
+            <footer><span>Python · FAISS · Sentence Transformers</span><a href="demos.html#marsrag">Run demo</a></footer>
+          </article>
+
+          <article class="project" data-evidence="built designed">
+            <div class="tags"><span class="tag built">Built</span><span class="tag designed">Designed</span></div>
+            <h3>ANTONIUS</h3>
+            <p>A zero-trust multi-agent orchestrator with schema validation, deterministic permissions, approval boundaries, agent and tool registration, and hash-chained audit records.</p>
+            <footer><span>Python · Pydantic · audit logging</span><a href="mailto:ethics@gmmarssolutions.uk?subject=ANTONIUS%20architecture">Review architecture</a></footer>
+          </article>
+
+          <article class="project compact" data-evidence="built designed">
+            <div class="tags"><span class="tag built">Built</span><span class="tag designed">Designed</span></div>
+            <h3>Grokipedia Security Auditor</h3>
+            <p>A security-review workflow with a controlled report export gate and reviewer-oriented findings.</p>
+            <footer><span>Security review · reporting</span><a href="https://github.com/GmMars1/grokipedia-security-auditor">Repository</a></footer>
+          </article>
+
+          <article class="project compact" data-evidence="built designed">
+            <div class="tags"><span class="tag built">Built</span><span class="tag designed">Designed</span></div>
+            <h3>Mars Salvage</h3>
+            <p>A playable game prototype exploring reward loops, salvage progression, and a distinctive Mars-industrial visual direction.</p>
+            <footer><span>Interactive prototype</span><a href="mailto:ethics@gmmarssolutions.uk?subject=Mars%20Salvage">Request build</a></footer>
+          </article>
+
+          <article class="project compact" data-evidence="built designed">
+            <div class="tags"><span class="tag built">Built</span><span class="tag designed">Designed</span></div>
+            <h3>Emberkeep · First Landing</h3>
+            <p>A compact fantasy raid prototype with mobile controls, boss telegraphing, defeat and retry, a reward chest, and a portal-clear loop.</p>
+            <footer><span>Mobile game prototype</span><a href="mailto:ethics@gmmarssolutions.uk?subject=Emberkeep%20demo">Request demo</a></footer>
+          </article>
+
+          <article class="project" data-evidence="designed">
+            <div class="tags"><span class="tag designed">Designed</span></div>
+            <h3>Missed-Call Recovery</h3>
+            <p>A revenue-recovery workflow for independent auto shops and home-service businesses. The prototype shows how a missed call could create a follow-up draft, a lead record, and an owner alert. It does not send messages.</p>
+            <footer><span>Workflow automation · Michigan service businesses</span><a href="demos.html#missed-call">Run demo</a></footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="method">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="label">Evidence standard</p><h2>Claims have boundaries.</h2></div>
+          <p>The portfolio separates implementation, validation, quantitative results, and future architecture so a reviewer can see what is ready today.</p>
+        </div>
+        <div class="proof-grid">
+          <article class="proof-step"><h3>Built</h3><p>Working code, interfaces, schemas, packages, or deployed prototypes exist.</p></article>
+          <article class="proof-step"><h3>Tested</h3><p>A defined behavior or control has been exercised with recorded pass/fail evidence.</p></article>
+          <article class="proof-step"><h3>Measured</h3><p>A repeatable benchmark or operational result has a number, method, and source record.</p></article>
+          <article class="proof-step"><h3>Designed</h3><p>The architecture or workflow is specified while implementation or validation remains scoped.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap about-grid">
+        <div>
+          <p class="label">Operator profile</p>
+          <h2>Tony Anglin</h2>
+          <p>Founder of GmMars Solutions, cybersecurity and CIS student at Lake Michigan College, with a background in enterprise IT support, systems, networking, identity, automation, and security-adjacent operations.</p>
+          <p>I use the MARS operating pattern: Map the system, Audit the boundaries, Respond with the smallest sufficient control, and Stabilize with evidence.</p>
+        </div>
+        <div>
+          <p class="label">Working stack</p>
+          <ul class="stack" aria-label="Technical skills">
+            <li>Python</li><li>FastAPI</li><li>TypeScript</li><li>Next.js</li><li>PostgreSQL</li><li>PGVector</li><li>FAISS</li><li>Docker</li><li>GitHub Actions</li><li>MCP</li><li>RAG</li><li>pytest</li>
+          </ul>
+          <div class="actions">
+            <a class="button secondary" href="https://github.com/GmMars1">View GmMars1</a>
+            <a class="button secondary" href="https://github.com/gmmarssolutions">View organization</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <div><h2>Build something verifiable.</h2><p>For AI security review, secure automation, or a proof-of-concept workflow, start with the system and the evidence you need.</p></div>
+          <a class="button" href="mailto:ethics@gmmarssolutions.uk">Contact GmMars Solutions</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><span>© 2026 Tony Anglin · GmMars Solutions</span><span>Southwest Michigan · <a href="privacy.html">Privacy policy</a></span></div></footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll('[data-filter]');
+    const projects = document.querySelectorAll('[data-evidence]');
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const selected = button.dataset.filter;
+        filterButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        projects.forEach((project) => {
+          const evidence = project.dataset.evidence.split(' ');
+          project.hidden = selected !== 'all' && !evidence.includes(selected);
+        });
+      });
+    });
+  </script>
 </body>
 </html>
