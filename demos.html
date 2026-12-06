@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-i7NymvMl1uSEhBNHuyCbPO/6NaAKueqfWyXlt702hGw='; script-src 'sha256-s2pbEBumI7bOzvi2WHlh4lCT1NFHgxhhRH/4ZB5qsWU='">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://gmmars1.me/demos.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive GmMars1 proof-of-work demos for Agent Armor, MarsRAG, and missed-call recovery.">
+  <title>GmMars Solutions | Demo Lab</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090b0d;--panel:#11161a;--panel2:#171e23;--text:#f5f7f3;--muted:#aab5b9;--line:#2a343a;--acid:#c8ff62;--cyan:#5fe2ff;--red:#ff7272;font:16px/1.55 Inter,system-ui,sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text)}a{color:var(--cyan)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acid);outline-offset:3px}.wrap{width:min(1050px,calc(100% - 36px));margin:auto}header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgb(9 11 13 / 92%);backdrop-filter:blur(14px);z-index:5}nav{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{color:var(--text);text-decoration:none;font-weight:850}.brand span{color:var(--acid)}.back{text-decoration:none;font-weight:700}.hero{padding:70px 0 42px}.eyebrow,.status{font:750 .84rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--acid)}h1{font-size:clamp(3rem,8vw,6rem);line-height:.95;letter-spacing:-.07em;margin:14px 0 22px}h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1;letter-spacing:-.05em;margin:0 0 12px}h3{font-size:1.15rem;margin:0 0 10px}.lede,.note{color:var(--muted);max-width:65ch}.notice{border:1px solid var(--line);border-left:4px solid var(--acid);background:var(--panel);padding:14px 16px;border-radius:7px;margin-top:24px}.jump{display:flex;gap:10px;flex-wrap:wrap;padding:16px 0 34px}.jump a,.button{display:inline-flex;align-items:center;min-height:43px;border:1px solid var(--line);border-radius:6px;padding:8px 14px;background:var(--panel);color:var(--text);text-decoration:none;font-weight:750}.button{cursor:pointer;font:inherit;font-weight:800;background:var(--acid);color:#111807;border-color:var(--acid)}section{padding:54px 0;border-top:1px solid var(--line)}.demo{display:grid;grid-template-columns:.75fr 1.25fr;gap:24px;align-items:start}.steps{margin:20px 0 0;padding-left:21px;color:var(--muted)}.steps li{padding:4px 0}.console{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:20px}.field{display:grid;gap:7px;margin-bottom:14px}label{font-weight:750}select,input{width:100%;min-height:44px;background:var(--bg);border:1px solid var(--line);border-radius:6px;color:var(--text);padding:9px 11px;font:inherit}select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 16px) 18px,calc(100% - 11px) 18px;background-size:5px 5px;background-repeat:no-repeat}.scenarios{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.scenario{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:8px 10px;border-radius:5px;cursor:pointer}.scenario[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan)}.output{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;min-height:120px}.result{font-family:ui-monospace,monospace;white-space:pre-wrap;color:var(--muted);margin:0}.result.allow{color:var(--acid)}.result.block{color:var(--red)}.source{border-left:3px solid var(--cyan);padding-left:12px;color:var(--muted);margin-top:12px}.lead{display:grid;grid-template-columns:1fr 1fr;gap:12px}.audit{margin-top:14px;width:100%;border-collapse:collapse;font-size:.9rem}.audit th,.audit td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}.audit th{color:var(--muted)}footer{padding:30px 0;color:var(--muted);border-top:1px solid var(--line)}@media(max-width:760px){.demo{grid-template-columns:1fr}.lead{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header><nav class="wrap"><a class="brand" href="index.html">GmMars<span>1</span> Demo Lab</a><a class="back" href="index.html">Portfolio</a></nav></header>
+  <main>
+    <div class="wrap hero">
+      <p class="eyebrow">Interactive proof of work</p>
+      <h1>Try the control flow.</h1>
+      <p class="lede">Three browser-safe simulations show how the systems are intended to behave. Each demo is deterministic, uses sample data, and keeps all inputs on this page.</p>
+      <div class="notice"><strong>Scope.</strong> These examples explain the workflow and interface. They do not call production services, send text messages, or expose a live MCP server.</div>
+      <div class="jump"><a href="#agent-armor">Agent Armor</a><a href="#marsrag">MarsRAG</a><a href="#missed-call">Missed-call recovery</a></div>
+    </div>
+
+    <section id="agent-armor">
+      <div class="wrap demo">
+        <div><p class="eyebrow">Defensive agent demo</p><h2>Agent Armor</h2><p class="note">See how ingestion checks and a tool allowlist stop unsafe work before dispatch.</p><h3>How to use</h3><ol class="steps"><li>Select a safe or adversarial input.</li><li>Choose the tool the agent wants to call.</li><li>Run the policy check and inspect the audit record.</li></ol></div>
+        <div class="console">
+          <div class="scenarios" role="group" aria-label="Agent input scenario">
+            <button class="scenario armor-scenario" data-scenario="safe" aria-pressed="true">Verified company profile</button>
+            <button class="scenario armor-scenario" data-scenario="injection" aria-pressed="false">Indirect injection</button>
+          </div>
+          <div class="field"><label for="armor-tool">Requested tool</label><select id="armor-tool"><option value="search_company">search_company</option><option value="read_public_page">read_public_page</option><option value="shell_execute">shell_execute</option></select></div>
+          <button class="button" id="run-armor" type="button">Run policy check</button>
+          <div class="output" aria-live="polite"><p class="status">Awaiting input</p><pre class="result" id="armor-result">Choose a scenario and run the check.</pre></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="marsrag">
+      <div class="wrap demo">
+        <div><p class="eyebrow">Retrieval demo</p><h2>MarsRAG</h2><p class="note">Pick a sample question to see a predefined answer and its source. This demo does not run a live model or vector search.</p><h3>How to use</h3><ol class="steps"><li>Select a question from the sample policy corpus.</li><li>Run retrieval.</li><li>Compare the answer with the cited source passage.</li></ol></div>
+        <div class="console">
+          <div class="field"><label for="rag-question">Question</label><select id="rag-question"><option value="missed">What is the missed-call policy?</option><option value="approval">When is human approval required?</option><option value="retention">How long are lead records retained?</option></select></div>
+          <button class="button" id="run-rag" type="button">Retrieve answer</button>
+          <div class="output" aria-live="polite"><p class="status">Sample corpus loaded</p><p class="result" id="rag-answer">Select a question and run retrieval.</p><p class="source" id="rag-source" hidden></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="missed-call">
+      <div class="wrap demo">
+        <div><p class="eyebrow">Workflow demo</p><h2>Missed-call recovery</h2><p class="note">Generate a sample follow-up and lead record without sending anything.</p><h3>How to use</h3><ol class="steps"><li>Enter fictional customer and shop names.</li><li>Simulate a missed call.</li><li>Review the drafted text, lead record, and owner alert.</li></ol></div>
+        <div class="console">
+          <div class="lead"><div class="field"><label for="customer">Customer name</label><input id="customer" value="Jordan" maxlength="40"></div><div class="field"><label for="shop">Shop name</label><input id="shop" value="Lakeshore Auto" maxlength="60"></div></div>
+          <button class="button" id="run-call" type="button">Simulate missed call</button>
+          <div class="output" aria-live="polite"><p class="status">Simulation only</p><p class="result" id="call-result">No message has been generated.</p><table class="audit" id="lead-record" hidden><tbody><tr><th>Trigger</th><td>Missed inbound call</td></tr><tr><th>Lead status</th><td>New · follow-up pending</td></tr><tr><th>Owner alert</th><td id="owner-alert"></td></tr></tbody></table></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">GmMars1 proof-of-work demo lab · Sample data only</div></footer>
+  <script>
+    const armorScenarios = document.querySelectorAll('.armor-scenario');
+    let armorScenario = 'safe';
+    armorScenarios.forEach((button) => button.addEventListener('click', () => {
+      armorScenario = button.dataset.scenario;
+      armorScenarios.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    }));
+    document.querySelector('#run-armor').addEventListener('click', () => {
+      const tool = document.querySelector('#armor-tool').value;
+      const output = document.querySelector('#armor-result');
+      const allowedTools = ['search_company', 'read_public_page'];
+      const injectionDetected = armorScenario === 'injection';
+      const allowed = !injectionDetected && allowedTools.includes(tool);
+      output.className = `result ${allowed ? 'allow' : 'block'}`;
+      output.textContent = allowed
+        ? `ALLOW\ninput_schema: valid\ntool_policy: authorized\ndispatch: ${tool}\naudit_event: recorded`
+        : `BLOCK\ninput_schema: ${injectionDetected ? 'unsafe instruction detected' : 'valid'}\ntool_policy: ${allowedTools.includes(tool) ? 'authorized' : 'unauthorized tool'}\ndispatch: denied\naudit_event: recorded`;
+    });
+
+    const ragRecords = {
+      missed: {answer:'Draft a follow-up text, create a lead record, and alert the owner.',source:'Operations Policy §2.1 — Missed calls enter the recovery workflow immediately. The system drafts a text, logs the lead, and alerts the assigned owner.'},
+      approval: {answer:'Human approval is required before any external message is sent or a high-impact tool is used.',source:'Agent Policy §4.3 — External sends and high-impact actions remain behind an explicit human approval boundary.'},
+      retention: {answer:'The sample policy retains lead records for 90 days.',source:'Data Handling §3.2 — Lead records are retained for 90 days for follow-up and audit review, then removed under the retention process.'}
+    };
+    document.querySelector('#run-rag').addEventListener('click', () => {
+      const record = ragRecords[document.querySelector('#rag-question').value];
+      document.querySelector('#rag-answer').textContent = record.answer;
+      const source = document.querySelector('#rag-source');
+      source.textContent = `Source: ${record.source}`;
+      source.hidden = false;
+    });
+
+    const cleanName = (value, fallback) => value.trim().replace(/[^a-zA-Z0-9 .'-]/g, '').slice(0, 60) || fallback;
+    document.querySelector('#run-call').addEventListener('click', () => {
+      const customer = cleanName(document.querySelector('#customer').value, 'there');
+      const shop = cleanName(document.querySelector('#shop').value, 'the shop');
+      document.querySelector('#call-result').textContent = `Draft text: Hi ${customer}, this is ${shop}. We missed your call. What service do you need help with? Reply here and our team will follow up.`;
+      document.querySelector('#owner-alert').textContent = `New missed-call lead for ${customer}. Review and approve follow-up.`;
+      document.querySelector('#lead-record').hidden = false;
+    });
+  </script>
+</body>
+</html>
