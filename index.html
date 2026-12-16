@@ -224,11 +224,20 @@
             <footer><span>Python · FAISS · Sentence Transformers</span><a href="demos.html#marsrag">Run demo</a></footer>
           </article>
 
-          <article class="project" data-evidence="built designed">
-            <div class="tags"><span class="tag built">Built</span><span class="tag designed">Designed</span></div>
-            <h3>ANTONIUS</h3>
-            <p>A multi-agent prototype that keeps permissions, human approvals, and activity records separate.</p>
-            <footer><span>Python · Pydantic · audit logging</span><a href="mailto:ethics@gmmarssolutions.uk?subject=ANTONIUS%20architecture">Review architecture</a></footer>
+          <article class="project" data-evidence="built tested">
+            <div class="tags"><span class="tag built">Built</span><span class="tag tested">Tested</span></div>
+            <h3>ANTONIUS · Approval Gates</h3>
+            <p>A Python prototype that separates agent permissions, human approvals, and audit records.</p>
+            <p><strong>Offline evidence:</strong> 8 of 8 tests passed from a fresh extract. A separate synthetic benchmark blocked all 20 restricted requests. No live services were tested.</p>
+            <footer><span>Python · synthetic data</span><a href="#method">How to read this evidence</a></footer>
+          </article>
+
+          <article class="project" data-evidence="built tested">
+            <div class="tags"><span class="tag built">Built</span><span class="tag tested">Tested</span></div>
+            <h3>Argon · Staged Audit Runner</h3>
+            <p>A Python prototype that separates input capture, analysis, reporting, and notifications so each step can be checked on its own.</p>
+            <p><strong>Offline evidence:</strong> 6 of 6 tests passed. A successful replay produced a report; a run that incorrectly reported completion was recorded as a failure without sending a notification.</p>
+            <footer><span>Python · fixture replay · PDF receipts</span><a href="#method">How to read this evidence</a></footer>
           </article>
 
           <article class="project compact" data-evidence="built designed">
@@ -250,6 +259,14 @@
             <h3>Emberkeep · First Landing</h3>
             <p>A compact fantasy raid prototype with mobile controls, boss telegraphing, defeat and retry, a reward chest, and a portal-clear loop.</p>
             <footer><span>Mobile game prototype</span><a href="mailto:ethics@gmmarssolutions.uk?subject=Emberkeep%20demo">Request demo</a></footer>
+          </article>
+
+          <article class="project compact" data-evidence="built tested">
+            <div class="tags"><span class="tag built">Built</span><span class="tag tested">Tested</span></div>
+            <h3>Moonlit Reel Garden</h3>
+            <p>An offline Python game prototype: spin to earn plants and decorate a greenhouse. No bets, purchases, or real-world prizes.</p>
+            <p><strong>Desktop evidence:</strong> Tested the reel animation, first unlock, and local save. Phone playtesting is still pending.</p>
+            <footer><span>Python · Kivy · desktop prototype</span></footer>
           </article>
 
           <article class="project" data-evidence="designed">
