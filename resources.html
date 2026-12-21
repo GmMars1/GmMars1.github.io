@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-VAc9FSkzolfFFiZqcRt+69kLw2Wq7xWgHJDKL7Cz+fE='">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://gmmars1.me/resources.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public Resources | GmMars Solutions</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #0d1117;
+    color: #e6edf3;
+    line-height: 1.6;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  header { border-bottom: 1px solid #30363d; padding-bottom: 1.5rem; margin-bottom: 2rem; }
+  h1 { margin: 0 0 0.25rem; font-size: 2rem; letter-spacing: -0.02em; }
+  h1 span { color: #58a6ff; }
+  .tagline { color: #8b949e; margin: 0; font-size: 1.05rem; }
+  h2 { font-size: 1.25rem; margin: 2.5rem 0 0.75rem; }
+  .cards { display: grid; gap: 1rem; }
+  .card {
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    background: #161b22;
+  }
+  .card h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
+  .card p { margin: 0.25rem 0 0.75rem; color: #8b949e; }
+  .card a { color: #58a6ff; text-decoration: none; font-weight: 600; }
+  .card a:hover { text-decoration: underline; }
+  .note {
+    border-left: 3px solid #d29922;
+    padding: 0.5rem 1rem;
+    color: #8b949e;
+    font-size: 0.95rem;
+    margin: 0.75rem 0 0;
+  }
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #30363d;
+    color: #8b949e;
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Public <span>Resources</span></h1>
+    <p><a href="./">Back to the portfolio</a></p>
+    <p class="tagline">Public examples of defensive AI, safe automation, and cybersecurity education.</p>
+  </header>
+
+  <h2>Interactive</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Social Engineering Attacks — Learn the 7 Attacks</h3>
+      <p>How phishing, vishing, smishing, pretexting, baiting, quid pro quo, and tailgating work — with examples, red flags, and defenses for each.</p>
+      <a href="./social-engineering-attacks-gui.html">Open the guide →</a>
+    </div>
+  </div>
+
+  <h2>Why defensive AI matters</h2>
+  <p>AI tools can read sensitive information, act through integrations, and give advice people rely on. These public cases show what can go wrong and which controls address each risk.</p>
+  <div class="cards">
+    <article class="card">
+      <h3>Microsoft 365 Copilot and data disclosure</h3>
+      <p>Microsoft disclosed a vulnerability in 2025 that could allow unauthorized disclosure of information. Microsoft mitigated it in the service.</p>
+      <p><strong>What to build.</strong> Limit the data an assistant can access, restrict where it can send data, and log outbound decisions for review.</p>
+      <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-32711">Microsoft security advisory (CVE-2025-32711) →</a>
+    </article>
+    <article class="card">
+      <h3>A Git integration with broader access than it needed</h3>
+      <p>A 2025 advisory documented that the MCP Git server could create repositories outside its intended workspace. The fix removed that capability.</p>
+      <p><strong>What to build.</strong> Give agents only the tools they need, enforce workspace boundaries outside the model, and record denied actions.</p>
+      <a href="https://github.com/advisories/GHSA-5cgr-j3jf-jw3v">GitHub security advisory (CVE-2025-68143) →</a>
+    </article>
+    <article class="card">
+      <h3>Air Canada’s chatbot gave incorrect fare guidance</h3>
+      <p>In a 2024 decision, British Columbia’s Civil Resolution Tribunal found that Air Canada had failed to take reasonable care to ensure its chatbot gave accurate information about bereavement fares.</p>
+      <p><strong>What to build.</strong> Link customer-facing answers to the current policy and route unclear cases to a person who can verify the answer.</p>
+      <a href="https://blog.canlii.org/2024/03/07/whats-hot-on-canlii-%F0%9F%94%A5-february-2024/">CanLII case summary (2024 BCCRT 149) →</a>
+    </article>
+    <article class="card">
+      <h3>The FBI warns about AI voice impersonation</h3>
+      <p>The FBI describes scams that use cloned voices to imitate relatives or trusted people and request urgent payments.</p>
+      <p><strong>What to do.</strong> Call back using a number you already trust and verify the request before sending money.</p>
+      <a href="https://www.ic3.gov/psa/2024/psa241203">FBI public alert and prevention advice →</a>
+    </article>
+  </div>
+
+  <h2>Public security references</h2>
+  <ul>
+    <li><a href="https://genai.owasp.org/llm2026/llm012026-prompt-injection/">OWASP Prompt Injection</a> explains how content an assistant reads can influence its behavior.</li>
+    <li><a href="https://genai.owasp.org/llm2026/llm032026-excessive-agency/">OWASP Excessive Agency</a> covers how to limit what an assistant can do with connected tools.</li>
+  </ul>
+
+  <h2>Proof of work</h2>
+  <p><a href="./demos.html">Try the demo lab</a>. Each example uses synthetic data and makes no live service calls.</p>
+
+  <footer>
+    <p>gmmars1.me — Grandmaster Mars / GmMars Solutions. Content here is reference material unless stated otherwise. <a href="./privacy.html">Privacy Policy</a></p>
+  </footer>
+</main>
+</body>
+</html>
