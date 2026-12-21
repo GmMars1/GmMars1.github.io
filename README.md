@@ -4,6 +4,8 @@
 
 This repository is the source for the public GitHub Pages portfolio. Tony Anglin is a developer and CIS student at Lake Michigan College. Python is his primary language. He’s open to development projects and open-source collaboration. The restricted ChatGPT archive is managed separately and is not deployed from this repository.
 
+The repository also includes the OSINT bookmarklet collection in `My OSINT Bookmarklets.html`.
+
 - [Portfolio](https://gmmars1.me/) — selected work and its evidence status
 - [Demo Lab](https://gmmars1.me/demos.html) — browser-only Agent Armor, MarsRAG, and missed-call recovery simulations
 - [Public Resources](https://gmmars1.me/resources.html) — selected public learning material
