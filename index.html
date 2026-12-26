@@ -268,6 +268,15 @@ footer p{font-size:14px;color:var(--muted)}
 .mail-card code{font-family:"IBM Plex Mono",monospace;font-size:14px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:3px 8px}
 ol.include{margin:12px 0 0;padding-left:22px}
 ol.include li{margin-bottom:8px;font-size:15px;color:var(--ink2)}
+#view-contact .page-hero{padding:clamp(32px,6vw,76px) 20px}
+#view-contact .btn{margin:24px 0 12px;background:#b63908;color:white}
+#view-contact .btn:hover{background:#962e06}
+#view-contact .address{overflow-wrap:anywhere;color:var(--ink2)}
+#view-contact .options{background:var(--bg2);padding:32px 0 48px}
+#view-contact h2{font-size:21px;margin-bottom:18px}
+#view-contact .card{display:grid;gap:8px;color:var(--ink);text-decoration:none}
+#view-contact .card:hover,#view-contact .card:focus-visible{border-color:var(--teal)}
+#view-contact .card span{color:var(--teal);font-weight:700}
 </style>
 </head>
 <body>
@@ -679,33 +688,29 @@ ol.include li{margin-bottom:8px;font-size:15px;color:var(--ink2)}
 <!-- ================= CONTACT ================= -->
 <section class="view" id="view-contact">
   <div class="wrap page-hero">
-    <p class="crumb"><a href="#/home" data-nav="home">Home</a> / Contact</p>
-    <p class="kicker">Contact</p>
-    <h1>Every engagement starts from a priced entry offer.</h1>
-    <p class="lede">The fastest route is the entry offer in your lane — it checks out online and the clock starts when your input lands. For everything above entry tier, or any question first, email is the front door.</p>
+    <p class="kicker">Contact GmMars Solutions</p>
+    <h1>What’s getting in your way?</h1>
+    <p class="lede">Maybe calls go unanswered while you’re in the shop, or your AI agent has access to more than it needs. Tell me what happens today and what you’d like to change.</p>
+    <a class="btn" href="mailto:contact@gmmarssolutions.uk?subject=Project%20inquiry">Email GmMars Solutions ↗</a>
+    <p class="address">contact@gmmarssolutions.uk</p>
   </div>
-  <section class="block tight">
-    <div class="wrap two-col">
-      <div class="mail-card">
-        <h3 style="font-size:19px;margin-bottom:8px">Email GmMars Solutions</h3>
-        <p style="color:var(--ink2);font-size:15px">Write to <code>contact@gmmarssolutions.uk</code> — include these four things and you'll get a scoped reply, not a form letter:</p>
-        <ol class="include">
-          <li><b>Your name</b> and your business (if you have one)</li>
-          <li><b>Which lane</b> — Revenue Recovery, AI Security, or Custom Automation</li>
-          <li><b>Which offer</b> you're asking about, if you know it</li>
-          <li><b>What you need</b>, in your own words</li>
-        </ol>
-        <div class="btn-row" style="margin-top:20px"><a class="btn" href="mailto:contact@gmmarssolutions.uk?subject=GmMars%20Solutions%20inquiry">Email contact@gmmarssolutions.uk →</a></div>
-      </div>
-      <div>
-        <div class="card" style="margin-bottom:14px"><h3>Skip the email — Lane B</h3><p>Trade shop? The $199 Revenue-Leak Audit is self-serve:</p><a class="btn small" style="margin-top:12px" href="#/revenue-leak-audit" data-nav="revenue-leak-audit">Get the $199 Audit →</a></div>
-        <div class="card"><h3>Skip the email — Lane A</h3><p>Shipping an AI agent? The $49 Leak Check is self-serve:</p><a class="btn teal small" style="margin-top:12px" href="#/leak-check" data-nav="leak-check">Run the $49 Leak Check →</a></div>
+  <div class="options">
+    <div class="wrap">
+      <h2>Prefer to start with an audit?</h2>
+      <div class="two-col">
+        <a class="card" href="#/revenue-leak-audit" data-nav="revenue-leak-audit">
+          <strong>For trade shops</strong>
+          <p>Find out where missed calls turn into lost jobs.</p>
+          <span>View the $199 Revenue-Leak Audit →</span>
+        </a>
+        <a class="card" href="#/leak-check" data-nav="leak-check">
+          <strong>For AI developers</strong>
+          <p>Check where your AI agent could expose sensitive data.</p>
+          <span>View the $49 Leak Check →</span>
+        </a>
       </div>
     </div>
-    <div class="wrap" style="margin-top:16px">
-      <div class="callout"><h3>Inquiry-only offers</h3><p>Agent-Armor ($950), Core Audit ($1,499), Deep Audit ($2,001), Retainer ($2,950/mo), Founding Pilot ($900), and Custom Automation are arranged by email — use the subject line to name the offer and you'll route straight to the right reply. Pre-filled links are on each offer's page.</p></div>
-    </div>
-  </section>
+  </div>
 </section>
 
 </main>
